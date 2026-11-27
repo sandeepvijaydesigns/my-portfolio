@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){}</script>
+<title>Golden Crest – UI/UX case study – Sandeep N Vijay</title>
+<meta name="description" content="Case study: a luxury hotel website, from rooms and booking to payment, guest account and the visual system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink-950:#0B0B0B;--gray-900:#171717;--gray-600:#5A5A5A;--gray-400:#A8A8A8;--gray-300:#BEBEBE;--gray-100:#F1F1F1;--gray-50:#F4F4F4;--white:#FFFFFF;--red-500:#FF2A1F;
+ --bg:var(--white);--fg:var(--ink-950);--soft:var(--gray-100);--silver:var(--gray-300);--muted:var(--gray-600);--accent:var(--red-500);--on-accent:var(--ink-950);--focus:var(--accent);
+ --f-d:"Syne",system-ui,sans-serif;--f-b:"Space Grotesk",system-ui,sans-serif;--r:14px;--bd:2px;--sh:4px 4px 0 var(--fg);--t:150ms ease;
+ --navy:#011A44;--cream:#F7F3EB;--bronze:#AC8961}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400)}}
+:root[data-theme="dark"]{--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/27px var(--f-b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-d);font-weight:800;margin:0}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font:700 16px/24px var(--f-b);background:var(--fg);color:var(--bg);border:var(--bd) solid var(--fg);border-radius:999px;padding:12px 24px;cursor:pointer;transition:var(--t)}
+.btn:hover{background:var(--bg);color:var(--fg)}
+.btn.two{background:transparent;color:var(--fg)}.btn.two:hover{background:var(--fg);color:var(--bg)}
+.btn.s{padding:8px 18px;font-size:15px}
+header{border-bottom:var(--bd) solid var(--fg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.mark{font:800 22px/1 var(--f-d);letter-spacing:-.5px}
+nav{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap;font-weight:500}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.25em}
+.tg{background:none;border:var(--bd) solid var(--fg);color:var(--fg);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:16px;transition:var(--t)}.tg:hover{background:var(--fg);color:var(--bg)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.hero .wrap{position:relative}
+.back{font-weight:700;text-decoration:underline;text-underline-offset:.25em;display:inline-block;margin-bottom:28px}
+h1{font-size:clamp(44px,11vw,150px);line-height:.9;letter-spacing:-.04em;margin-bottom:24px;overflow-wrap:break-word}
+.lede{font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:34ch;font-weight:500;margin-bottom:28px;background:var(--bg);display:inline-block;padding:4px 12px 4px 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;border-top:var(--bd) solid var(--fg);padding-top:20px;margin-top:36px}
+.facts dt{font-size:14px;color:var(--muted);margin-bottom:2px}.facts dd{margin:0;font-weight:500}
+
+/* Sections */
+.sec{padding:clamp(40px,6vw,72px) 0;border-top:var(--bd) solid var(--fg)}
+.head{margin-bottom:28px;max-width:60ch}
+.head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-1px;margin-bottom:12px}
+.head p{color:var(--muted)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:24px 48px}
+.two-col p+p{margin-top:16px}
+
+/* Mockup frames: each screen shows exported art from images/, or a palette placeholder until the file exists */
+.scr{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy) 0 26%,var(--cream) 26% 62%,var(--navy) 62% 76%,var(--cream) 76%)}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--soft)}
+.scr b{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font:500 12px/16px var(--f-b);background:var(--bg);color:var(--fg);padding:4px 10px;border-radius:999px}
+.dev{border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden;background:var(--bg);box-shadow:var(--sh)}
+.dev .top{display:flex;gap:6px;padding:10px 14px;border-bottom:var(--bd) solid var(--fg)}
+.dev .top i{width:10px;height:10px;border-radius:50%;border:2px solid var(--fg)}
+.dev .scr{aspect-ratio:16/9}
+.ph{border:var(--bd) solid var(--fg);border-radius:30px;padding:8px;background:var(--bg);box-shadow:var(--sh)}
+.ph .scr{aspect-ratio:780/1648;border-radius:22px}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:32px 56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,88px)}
+.mock{position:relative;padding-bottom:12%;margin-right:3%}
+.mock .dev .scr{aspect-ratio:16/9;background:var(--cream)}
+.mock .ph{position:absolute;right:-3%;bottom:0;width:27%;min-width:104px;padding:5px;border-radius:20px}
+.mock .ph .scr{aspect-ratio:780/1648;border-radius:15px;background:var(--cream)}
+.m-site{position:absolute;inset:0;container-type:inline-size;font-family:"Google Sans Flex","Space Grotesk",system-ui,sans-serif;color:var(--navy)}
+.m-site p,.m-site span,.m-site u{margin:0;text-decoration:none}
+.mn{display:flex;align-items:center;gap:2.4cqw;background:var(--navy);padding:1.8cqw 3cqw}
+.mn span{margin-right:auto;color:#fff;font-weight:600;font-size:1.9cqw;line-height:1;letter-spacing:.08em}
+.mn i{width:5cqw;height:.6cqw;background:rgba(255,255,255,.5);border-radius:9cqw}
+.mh{display:grid;grid-template-columns:1.2fr 1fr;gap:3cqw;align-items:center;background:var(--navy);color:#fff;padding:3cqw 3cqw 5cqw}
+.mh p{font-weight:600;font-size:4.4cqw;line-height:1.12;letter-spacing:-.02em;margin-bottom:2.4cqw}
+.mh u{display:inline-block;background:var(--bronze);color:#000D22;font-weight:600;font-size:1.7cqw;line-height:1;padding:1.2cqw 2.4cqw;border-radius:9cqw}
+.mh svg{display:block;width:100%;height:auto;border-radius:2cqw;background:linear-gradient(135deg,#AC8961,#062C5B)}
+.ms{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;padding:0 3cqw;margin-top:-2.6cqw}
+.ms i{height:6cqw;background:#fff;border-radius:1.4cqw;box-shadow:0 0 0 .3cqw #E8DFCE}
+.mt{font-weight:600;font-size:3cqw;padding:3cqw 3cqw 1.4cqw}
+.mc{display:flex;gap:2cqw;padding:0 3cqw}
+.mc i{flex:1;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 .3cqw #E8DFCE}
+.mmh{height:56%;background:var(--navy);color:#fff;padding:7cqw 8cqw}
+.mmh span{display:block;margin-bottom:10cqw;font-weight:600;font-size:6cqw;letter-spacing:.08em}
+.mmh p{font-weight:600;font-size:12cqw;line-height:1.1;margin-bottom:6cqw}
+.mmh u{display:block;width:40%;height:8cqw;background:var(--bronze);border-radius:9cqw}
+.mmc{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:5cqw 8cqw}
+.mmc i{aspect-ratio:1;background:#fff;border-radius:4cqw;box-shadow:0 0 0 .8cqw #E8DFCE}
+figure{margin:0}
+figcaption{padding-top:14px;font-weight:500}
+figcaption span{display:block;font-weight:400;color:var(--muted);font-size:15px;line-height:22px}
+.g1{margin-bottom:40px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:48px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+
+/* Information architecture */
+.root{display:inline-block;border:var(--bd) solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;padding:8px 22px;font:800 20px/1.2 var(--f-d);margin-bottom:24px}
+.ia{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ia section{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:20px 22px}
+.ia ul{margin:0;padding:0;list-style:none}
+.ia li{padding:5px 0;border-top:1px solid var(--silver)}
+.ia li:first-child{border-top:0}
+.ia li small{display:block;color:var(--muted);font-size:14px;line-height:20px}
+.note{margin-top:28px;max-width:70ch;color:var(--muted)}
+
+/* Flows */
+.flowset{display:grid;gap:36px}
+.flow{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.flow li{counter-increment:s;display:flex;align-items:center;gap:8px;border:var(--bd) solid var(--fg);border-radius:999px;padding:5px 14px 5px 6px;font-weight:500}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 13px/1 var(--f-b)}
+.flow li.alt{border-style:dashed}
+.flowset p{color:var(--muted);margin-top:10px;font-size:15px;line-height:22px}
+
+/* Typography */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--silver);vertical-align:baseline}
+th{font-weight:700;border-bottom:var(--bd) solid var(--fg)}
+.s{font-family:"Google Sans Flex","Space Grotesk",system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+td.spec{color:var(--muted);font-size:15px;white-space:nowrap}
+
+/* Color + shape */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.sw div{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:21px}
+.sw b{font-size:17px}
+.neu{display:grid;grid-template-columns:repeat(11,1fr);border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden}
+.neu div{padding:34px 6px 8px;font-size:12px;line-height:16px;text-align:center}
+.rad{display:flex;flex-wrap:wrap;gap:20px}
+.rad div{width:110px;text-align:center;font-size:15px;line-height:21px}
+.rad span{display:block;height:72px;border:var(--bd) solid var(--fg);background:var(--soft);margin-bottom:8px}
+
+footer{border-top:var(--bd) solid var(--fg);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+footer a{font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:.25em}
+
+@media (max-width:860px){.hg{grid-template-columns:1fr}.mock .ph{width:30%}.facts,.g4{grid-template-columns:repeat(2,1fr)}.g3,.ia,.two-col{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,1fr)}.neu{grid-template-columns:repeat(4,1fr)}.ph{max-width:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Golden Crest brand colours drive the drawn mockup */
+:root{--navy:#1E1C1A;--bronze:#C8A36A;--cream:#F7F3ED}
+.m-site{font-family:Poppins,"Space Grotesk",system-ui,sans-serif}
+.mh p,.mt{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+.mh p{font-size:5cqw;line-height:1.05}.mt{font-size:3.6cqw}
+.mh u{color:#1E1C1A}
+.mh svg{background:linear-gradient(135deg,#C8A36A,#2A2724)}
+.mmh p{font-family:"Cormorant Garamond",Georgia,serif;font-size:11cqw;line-height:1.05}
+.mmh u{background:var(--bronze)}
+.sh{font-family:"Cormorant Garamond",Georgia,serif;overflow-wrap:anywhere}
+.sb{font-family:Poppins,system-ui,sans-serif;overflow-wrap:anywhere}
+.neu5{grid-template-columns:repeat(5,1fr)}
+.neu5 div{padding:34px 8px 10px}
+.shd div{width:150px;height:96px;border-radius:8px;background:#fff;color:#1E1C1A;display:flex;align-items:flex-end;padding:12px;font-size:14px;line-height:20px}
+.shd{display:flex;gap:28px;flex-wrap:wrap;padding:28px;border:var(--bd) solid var(--fg);border-radius:var(--r);background:#F7F3ED}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="mark" href="index.html">Sandeep N Vijay</a>
+ <nav aria-label="Main">
+  <a href="index.html#work">UI/UX Projects</a><a href="index.html#creative">Creative Works</a><a href="index.html#about">About</a>
+  <a class="btn s" href="index.html#contact">Contact</a>
+  <button class="tg" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <a class="back" href="index.html#work">Back to all projects</a>
+ <div class="hg">
+  <div>
+   <h1>Golden Crest</h1>
+   <p class="lede">A luxury hotel website for a stay in Kochi, from finding a room to booking, paying and managing the stay.</p>
+  </div>
+  <div class="mock">
+   <div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr">
+    <div class="m-site" aria-hidden="true">
+     <div class="mn"><span>GOLDEN CREST</span><i></i><i></i><i></i><i></i></div>
+     <div class="mh"><div><p>Experience Hospitality Excellence</p><u>Book Your Stay</u></div><svg viewBox="0 0 120 90"><path d="M20 82V46a40 40 0 0 1 80 0v36z M40 82V48a20 20 0 0 1 40 0v34 M60 8v14 M53 15h14" fill="none" stroke="#F7F3ED" stroke-width="2" stroke-linejoin="round"/></svg></div>
+     <div class="ms"><i></i><i></i><i></i><i></i></div>
+     <p class="mt">Rooms &amp; Suites</p>
+     <div class="mc"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <img id="hd" src="images/golden-crest/home-desktop.jpg" alt="Golden Crest home page on desktop" onerror="this.hidden=true">
+   </div></div>
+   <div class="ph"><div class="scr">
+    <div class="m-site" aria-hidden="true"><div class="mmh"><span>GOLDEN CREST</span><p>Experience Hospitality Excellence</p><u></u></div><div class="mmc"><i></i><i></i><i></i><i></i></div></div>
+    <img id="hm" src="images/golden-crest/home-mobile.jpg" alt="Golden Crest home page on mobile" onerror="this.hidden=true">
+   </div></div>
+  </div>
+ </div>
+ <dl class="facts">
+  <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+  <div><dt>Platform</dt><dd>Responsive website, desktop and mobile</dd></div>
+  <div><dt>Scope</dt><dd>Information architecture, user flows, UI design, design system</dd></div>
+  <div><dt>Tools</dt><dd>Figma</dd></div>
+ </dl>
+</div></section>
+
+<section class="sec"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>Overview</h2></div>
+ <div>
+  <p>Golden Crest is a hotel in Edappally, Kochi, with Deluxe Studio rooms and 1 to 4 BHK suites for solo travellers, couples, families, groups and long stays. The website has two jobs: tell the story of warm, personal hospitality, and let guests book direct without leaving the site.</p>
+  <p>I worked from a written brief that set the pages, sections and purpose of each screen, then designed the full experience in Figma at desktop (1920 px) and mobile (390 px): home, rooms, room details, booking and payment, sign-in, a guest profile with bookings, and notifications. The design system is a component library that every screen draws from.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="mockups"><div class="wrap">
+ <div class="head"><h2>The design</h2><p>Key screens from the final designs.</p></div>
+ <figure class="g1"><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img data-same="hd" src="images/golden-crest/home-desktop.jpg" alt="Golden Crest home page on desktop: hero, booking bar, rooms, brand story and features" onerror="this.hidden=true"><b>gc-home-desktop.jpg</b></div></div>
+  <figcaption>Home<span>Opens with a hero and a booking bar, then moves through rooms, the brand story, features, a gallery, the neighbourhood map, a testimonial and a direct-booking call to action.</span></figcaption></figure>
+ <div class="g3">
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/golden-crest/gc-rooms-desktop.jpg" alt="Rooms and Suites page on desktop" onerror="this.hidden=true"><b>gc-rooms-desktop.jpg</b></div></div><figcaption>Rooms &amp; Suites<span>Five accommodation types, from Deluxe Studio to 4 BHK suites.</span></figcaption></figure>
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/golden-crest/gc-room-desktop.jpg" alt="Deluxe Studio details page on desktop" onerror="this.hidden=true"><b>gc-room-desktop.jpg</b></div></div><figcaption>Room details<span>A product-page layout: gallery, At a Glance, amenities and a Plan Your Stay panel with the price breakdown.</span></figcaption></figure>
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/golden-crest/gc-payment-desktop.jpg" alt="Payment page on desktop" onerror="this.hidden=true"><b>gc-payment-desktop.jpg</b></div></div><figcaption>Payment<span>Four payment methods, with the booking summary beside the form.</span></figcaption></figure>
+ </div>
+ <div class="g4">
+  <figure><div class="ph"><div class="scr"><img data-same="hm" src="images/golden-crest/home-mobile.jpg" alt="Home page on mobile" onerror="this.hidden=true"><b>gc-home-mobile.jpg</b></div></div><figcaption>Home</figcaption></figure><figure><div class="ph"><div class="scr"><img src="images/golden-crest/gc-rooms-mobile.jpg" alt="Rooms and Suites on mobile" onerror="this.hidden=true"><b>gc-rooms-mobile.jpg</b></div></div><figcaption>Rooms &amp; Suites</figcaption></figure><figure><div class="ph"><div class="scr"><img src="images/golden-crest/gc-room-mobile.jpg" alt="Room details on mobile" onerror="this.hidden=true"><b>gc-room-mobile.jpg</b></div></div><figcaption>Room details</figcaption></figure><figure><div class="ph"><div class="scr"><img src="images/golden-crest/gc-payment-mobile.jpg" alt="Payment on mobile" onerror="this.hidden=true"><b>gc-payment-mobile.jpg</b></div></div><figcaption>Payment</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="ia"><div class="wrap">
+ <div class="head"><h2>Information architecture</h2><p>Every page on the site, grouped by what the guest is trying to do.</p></div>
+ <div class="root">Home</div>
+ <div class="ia">
+  <section><h3>Stay</h3><ul><li>Rooms &amp; Suites</li><li>Room details<small>At a Glance, overview, amenities, visual tour, Plan Your Stay, stay protocols</small></li></ul></section>
+  <section><h3>Book and pay</h3><ul><li>Payment<small>Card, UPI, net banking, pay at hotel</small></li><li>Payment successful</li></ul></section>
+  <section><h3>Account</h3><ul><li>Login overlay</li><li>OTP verification</li><li>Create new password and reset success</li><li>My Profile<small>Upcoming, completed and cancelled bookings, privacy, password, delete account</small></li></ul></section>
+  <section><h3>Notifications</h3><ul><li>Notifications<small>Bookings, payments and stay information</small></li><li>Empty state</li></ul></section>
+  <section><h3>Brand and content</h3><ul><li>About Golden Crest</li><li>Gallery</li><li>Contact us<small>Call, email, visit and an enquiry form</small></li></ul></section>
+  <section><h3>Navigation</h3><ul><li>Navigation bar<small>Five variants: default, dark, transparent, scrolled, logged out</small></li><li>Mobile menu</li><li>Breadcrumbs and footer</li></ul></section>
+ </div>
+ <p class="note">The navigation bar carries five links (Home, Rooms, About, Gallery, Contact) plus a Book Now button. The footer holds quick links, contact details, policies and social links, and its link groups turn into accordions on mobile.</p>
+ <p class="note" style="margin-top:12px">The home page runs top to bottom: hero, booking bar, facilities, room carousel, the brand story, a comfortable-stay split section, six feature cards, a photo gallery, the neighbourhood map, a testimonial, a direct-booking call to action and the footer.</p>
+</div></section>
+
+<section class="sec" id="flows"><div class="wrap">
+ <div class="head"><h2>User flows</h2><p>The main journeys, mapped from the screens in the design file.</p></div>
+ <div class="flowset"><div><h3>Discover and book</h3><ol class="flow"><li>Home</li><li>Check availability</li><li>Rooms &amp; Suites</li><li>Room details</li><li>Plan your stay</li><li>Payment</li><li>Agree to terms</li><li>Payment successful</li><li>Confirmation email</li></ol><p>Guests pay by card, UPI (ID or QR code), net banking, or choose pay at hotel.</p></div><div><h3>Sign in and recover a password</h3><ol class="flow"><li>Login overlay</li><li>OTP verification</li><li>Create new password</li><li>Password reset success</li></ol></div><div><h3>Manage bookings</h3><ol class="flow"><li>My Profile</li><li>Upcoming</li><li>Completed</li><li>Cancelled</li><li>Privacy settings</li><li>Change password</li></ol></div><div><h3>Stay informed</h3><ol class="flow"><li>Notifications</li><li>Filter by type</li><li>Mark all as read</li><li class="alt">You’re all caught up</li></ol></div><div><h3>Ask a question</h3><ol class="flow"><li>Contact us</li><li>Call, email or visit</li><li>Send an enquiry</li><li>See nearby places</li></ol></div></div>
+</div></section>
+
+<section class="sec" id="type"><div class="wrap">
+ <div class="head"><h2>Typography</h2><p>Cormorant Garamond for headings and Poppins for body text: a warm serif for the stories, a clean sans-serif for the details.</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Style</th><th>Sample</th><th>Size / line height</th><th>Weight</th></tr></thead>
+  <tbody><tr><td>Display XL</td><td class="sh" style="font-size:clamp(34px,6vw,72px);line-height:1;letter-spacing:-.02em;font-weight:700">Hospitality</td><td class="spec">72 / 72, tracking -2</td><td class="spec">Bold</td></tr><tr><td>Display L</td><td class="sh" style="font-size:clamp(30px,5vw,56px);line-height:1.1;font-weight:700">Hospitality</td><td class="spec">56 / 64</td><td class="spec">Bold</td></tr><tr><td>Heading 1</td><td class="sh" style="font-size:clamp(28px,4.2vw,48px);line-height:1.15;font-weight:600">Designed around comfort</td><td class="spec"> 48 / 56</td><td class="spec">SemiBold</td></tr><tr><td>Heading 3</td><td class="sh" style="font-size:32px;line-height:40px;font-weight:500">Designed around comfort</td><td class="spec">32 / 40</td><td class="spec">Medium</td></tr><tr><td>Heading 4</td><td class="sh" style="font-size:24px;line-height:32px;font-weight:500">Designed around comfort</td><td class="spec">24 / 32</td><td class="spec">Medium</td></tr><tr><td>Body large</td><td class="sb" style="font-size:18px;line-height:30px">Inspired by care.</td><td class="spec">18 / 30</td><td class="spec">Regular</td></tr><tr><td>Body</td><td class="sb" style="font-size:16px;line-height:28px;letter-spacing:1px">Inspired by care.</td><td class="spec">16 / 28, tracking 1</td><td class="spec">Regular</td></tr><tr><td>Body small</td><td class="sb" style="font-size:14px;line-height:24px;letter-spacing:2px">Inspired by care.</td><td class="spec">14 / 24, tracking 2</td><td class="spec">Regular</td></tr><tr><td>Caption</td><td class="sb" style="font-size:12px;line-height:20px;letter-spacing:3px;font-weight:500">Check availability</td><td class="spec">12 / 20, tracking 3</td><td class="spec">Medium</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec" id="color"><div class="wrap">
+ <div class="head"><h2>Color and shape</h2><p>Warm gold on near-black and cream, so the site feels like candlelight and editorial photography.</p></div>
+ <div class="sw"><div style="background:#C8A36A;color:#1E1C1A"><b>Gold</b>#C8A36A</div><div style="background:#B58A52;color:#fff"><b>Gold hover</b>#B58A52</div><div style="background:#E6D2B2;color:#1E1C1A"><b>Champagne</b>#E6D2B2</div><div style="background:#1E1C1A;color:#fff"><b>Dark</b>#1E1C1A</div><div style="background:#2A2724;color:#fff"><b>Dark surface</b>#2A2724</div><div style="background:#F7F3ED;color:#1E1C1A"><b>Cream background</b>#F7F3ED</div><div style="background:#FFFFFF;color:#1E1C1A"><b>Surface</b>#FFFFFF</div><div style="background:#D8CEC3;color:#1E1C1A"><b>Border</b>#D8CEC3</div></div>
+ <h3>Text and dividers</h3>
+ <div class="neu neu5" style="margin-bottom:40px"><div style="background:#2A2724;color:#fff">Heading<br>#2A2724</div><div style="background:#666666;color:#fff">Body<br>#666666</div><div style="background:#888888;color:#fff">Caption<br>#888888</div><div style="background:#E9E2D9;color:#1E1C1A">Divider<br>#E9E2D9</div><div style="background:#F2F2F7;color:#1E1C1A">Gray 6<br>#F2F2F7</div></div>
+ <h3>Radius and shadow</h3>
+ <div class="rad" style="margin-bottom:24px"><div><span style="border-radius:8px"></span>Small, 8</div></div>
+ <div class="shd"><div style="box-shadow:0 2px 8px rgba(0,0,0,.08)">Shadow small<br>y 2, blur 8, 8%</div><div style="box-shadow:0 20px 60px rgba(0,0,0,.15)">Shadow large<br>y 20, blur 60, 15%</div></div>
+</div></section>
+
+<section class="sec" id="components"><div class="wrap">
+ <div class="head"><h2>Design system</h2><p>Every assembled screen is built from this component library.</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Section</th><th>What it contains</th></tr></thead>
+  <tbody><tr><td>Branding</td><td>Logo component with usage rules: clear space, no recoloring, a scrim over busy photos</td></tr><tr><td>Buttons</td><td>Primary (gold fill, dark text) and secondary (gold border) in three sizes, each with default, hover, pressed, disabled and loading states: 30 variants</td></tr><tr><td>Navigation</td><td>Navigation bar in five variants (default, dark, transparent, scrolled, logged out), nav links, mobile nav, breadcrumb</td></tr><tr><td>Cards</td><td>Room, feature, review, gallery and offer cards, a location card with default and selected states, and an accommodation carousel</td></tr><tr><td>Form elements</td><td>Dropdown (closed, open, selected, error), date picker with range highlighting, guest selector, search field with autocomplete</td></tr><tr><td>Page sections</td><td>Footer, booking widget in three layouts, testimonial showcase in three variants, FAQ accordion and a set of editorial section layouts</td></tr><tr><td>Icons and badges</td><td>Hospitality icon set, status badges, ratings and tabs</td></tr><tr><td>Layout patterns</td><td>Gallery layouts: grid, masonry, carousel and lightbox</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sec" id="screens"><div class="wrap">
+ <div class="head"><h2>Responsive and screen inventory</h2><p>Every page is designed at desktop (1920 px) and mobile (390 px).</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Section</th><th>Screens</th></tr></thead>
+  <tbody><tr><td>Home</td><td>Desktop and mobile</td></tr><tr><td>Rooms &amp; Suites</td><td>Desktop and mobile</td></tr><tr><td>Room details</td><td>Deluxe Studio, desktop and mobile</td></tr><tr><td>About, Gallery, Contact</td><td>Desktop and mobile</td></tr><tr><td>Payment</td><td>Card, UPI, net banking, pay at hotel and payment successful, desktop and mobile</td></tr><tr><td>Sign in and recovery</td><td>Four login overlays, OTP verification, create new password and reset success, desktop and mobile</td></tr><tr><td>My Profile</td><td>Upcoming, completed and cancelled bookings, privacy settings, change password, delete account and a new-user empty state, desktop and mobile</td></tr><tr><td>Notifications</td><td>List and empty state, desktop and mobile</td></tr><tr><td>Navigation</td><td>Navigation bar variants, nav links and the mobile menu overlay</td></tr></tbody></table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sandeep N Vijay</span><a href="index.html#work">Back to all projects</a></div></footer>
+
+<script>
+document.querySelectorAll("img[data-same]").forEach(function(i){var s=document.getElementById(i.getAttribute("data-same"));if(s){i.src=s.src;i.hidden=false}});
+document.getElementById("theme").addEventListener("click",function(){
+ var r=document.documentElement,next=r.getAttribute("data-theme")==="light"?"dark":"light";
+ r.setAttribute("data-theme",next);
+ try{localStorage.setItem("theme",next)}catch(e){}
+});
+
+/* Fire light cursor effect */
+(function(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(pointer:coarse)").matches)return;
+ var c=document.createElement("canvas"),x=c.getContext("2d"),P=[],run=false,lx=null,ly=null,dpr=Math.min(devicePixelRatio||1,2);
+ c.setAttribute("aria-hidden","true");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+ document.body.appendChild(c);
+ function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener("resize",size);
+ function star(px,py,r){x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
+ function spawn(px,py){
+  var cols=["#FF2A1F","#FF7A1A","#FFC247"];
+  P.push({x:px+(Math.random()-.5)*10,y:py+(Math.random()-.5)*6,vx:(Math.random()-.5)*.8,vy:-(Math.random()*1.4+.6),r:Math.random()*1.1+.7,rot:0,vr:0,life:1,col:cols[Math.floor(Math.random()*3)]});
+ }
+ addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;
+  if(lx!==null){var dx=e.clientX-lx,dy=e.clientY-ly,n=Math.min(Math.ceil(Math.hypot(dx,dy)/14),6);
+   for(var i=0;i<n;i++)spawn(lx+dx*i/n,ly+dy*i/n)}
+  lx=e.clientX;ly=e.clientY;
+  if(!run){run=true;requestAnimationFrame(tick)}
+ },{passive:true});
+ document.addEventListener("pointerleave",function(){lx=null});
+ function tick(){
+  x.clearRect(0,0,innerWidth,innerHeight);x.globalCompositeOperation="lighter";
+  if(lx!==null){var t=performance.now(),gr=64+Math.sin(t/90)*6+Math.random()*4,g=x.createRadialGradient(lx,ly,0,lx,ly,gr);g.addColorStop(0,"rgba(255,170,60,.28)");g.addColorStop(.5,"rgba(255,70,20,.10)");g.addColorStop(1,"rgba(255,42,31,0)");x.fillStyle=g;x.fillRect(lx-gr,ly-gr,gr*2,gr*2)}
+  for(var i=P.length-1;i>=0;i--){
+   var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx+=(Math.random()-.5)*.1;p.vy-=.01;p.life-=.03;
+   if(p.life<=0){P.splice(i,1);continue}
+   x.globalAlpha=p.life;x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=10;
+   star(p.x,p.y,p.r*p.life+.3,p.rot);
+  }
+  x.globalAlpha=1;x.shadowBlur=0;
+  if(P.length||lx!==null)requestAnimationFrame(tick);else run=false;
+ }
+})();
+</script>
+</body>
+</html>

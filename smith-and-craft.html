@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){}</script>
+<title>Smith &amp; Craft – UI/UX case study – Sandeep N Vijay</title>
+<meta name="description" content="Case study: a responsive fine jewellery and diamonds store, from information architecture and user flows to the visual system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink-950:#0B0B0B;--gray-900:#171717;--gray-600:#5A5A5A;--gray-400:#A8A8A8;--gray-300:#BEBEBE;--gray-100:#F1F1F1;--gray-50:#F4F4F4;--white:#FFFFFF;--red-500:#FF2A1F;
+ --bg:var(--white);--fg:var(--ink-950);--soft:var(--gray-100);--silver:var(--gray-300);--muted:var(--gray-600);--accent:var(--red-500);--on-accent:var(--ink-950);--focus:var(--accent);
+ --f-d:"Syne",system-ui,sans-serif;--f-b:"Space Grotesk",system-ui,sans-serif;--r:14px;--bd:2px;--sh:4px 4px 0 var(--fg);--t:150ms ease;
+ --navy:#011A44;--cream:#F7F3EB;--bronze:#AC8961}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400)}}
+:root[data-theme="dark"]{--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/27px var(--f-b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-d);font-weight:800;margin:0}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font:700 16px/24px var(--f-b);background:var(--fg);color:var(--bg);border:var(--bd) solid var(--fg);border-radius:999px;padding:12px 24px;cursor:pointer;transition:var(--t)}
+.btn:hover{background:var(--bg);color:var(--fg)}
+.btn.two{background:transparent;color:var(--fg)}.btn.two:hover{background:var(--fg);color:var(--bg)}
+.btn.s{padding:8px 18px;font-size:15px}
+header{border-bottom:var(--bd) solid var(--fg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.mark{font:800 22px/1 var(--f-d);letter-spacing:-.5px}
+nav{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap;font-weight:500}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.25em}
+.tg{background:none;border:var(--bd) solid var(--fg);color:var(--fg);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:16px;transition:var(--t)}.tg:hover{background:var(--fg);color:var(--bg)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.hero .wrap{position:relative}
+.back{font-weight:700;text-decoration:underline;text-underline-offset:.25em;display:inline-block;margin-bottom:28px}
+h1{font-size:clamp(44px,11vw,150px);line-height:.9;letter-spacing:-.04em;margin-bottom:24px;overflow-wrap:break-word}
+.lede{font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:34ch;font-weight:500;margin-bottom:28px;background:var(--bg);display:inline-block;padding:4px 12px 4px 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;border-top:var(--bd) solid var(--fg);padding-top:20px;margin-top:36px}
+.facts dt{font-size:14px;color:var(--muted);margin-bottom:2px}.facts dd{margin:0;font-weight:500}
+
+/* Sections */
+.sec{padding:clamp(40px,6vw,72px) 0;border-top:var(--bd) solid var(--fg)}
+.head{margin-bottom:28px;max-width:60ch}
+.head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-1px;margin-bottom:12px}
+.head p{color:var(--muted)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:24px 48px}
+.two-col p+p{margin-top:16px}
+
+/* Mockup frames: each screen shows exported art from images/, or a palette placeholder until the file exists */
+.scr{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--navy) 0 26%,var(--cream) 26% 62%,var(--navy) 62% 76%,var(--cream) 76%)}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--soft)}
+.scr b{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font:500 12px/16px var(--f-b);background:var(--bg);color:var(--fg);padding:4px 10px;border-radius:999px}
+.dev{border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden;background:var(--bg);box-shadow:var(--sh)}
+.dev .top{display:flex;gap:6px;padding:10px 14px;border-bottom:var(--bd) solid var(--fg)}
+.dev .top i{width:10px;height:10px;border-radius:50%;border:2px solid var(--fg)}
+.dev .scr{aspect-ratio:16/9}
+.ph{border:var(--bd) solid var(--fg);border-radius:30px;padding:8px;background:var(--bg);box-shadow:var(--sh)}
+.ph .scr{aspect-ratio:780/1648;border-radius:22px}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:32px 56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,88px)}
+.mock{position:relative;padding-bottom:12%;margin-right:3%}
+.mock .dev .scr{aspect-ratio:16/9;background:var(--cream)}
+.mock .ph{position:absolute;right:-3%;bottom:0;width:27%;min-width:104px;padding:5px;border-radius:20px}
+.mock .ph .scr{aspect-ratio:780/1648;border-radius:15px;background:var(--cream)}
+.m-site{position:absolute;inset:0;container-type:inline-size;font-family:"Google Sans Flex","Space Grotesk",system-ui,sans-serif;color:var(--navy)}
+.m-site p,.m-site span,.m-site u{margin:0;text-decoration:none}
+.mn{display:flex;align-items:center;gap:2.4cqw;background:var(--navy);padding:1.8cqw 3cqw}
+.mn span{margin-right:auto;color:#fff;font-weight:600;font-size:1.9cqw;line-height:1;letter-spacing:.08em}
+.mn i{width:5cqw;height:.6cqw;background:rgba(255,255,255,.5);border-radius:9cqw}
+.mh{display:grid;grid-template-columns:1.2fr 1fr;gap:3cqw;align-items:center;background:var(--navy);color:#fff;padding:3cqw 3cqw 5cqw}
+.mh p{font-weight:600;font-size:4.4cqw;line-height:1.12;letter-spacing:-.02em;margin-bottom:2.4cqw}
+.mh u{display:inline-block;background:var(--bronze);color:#000D22;font-weight:600;font-size:1.7cqw;line-height:1;padding:1.2cqw 2.4cqw;border-radius:9cqw}
+.mh svg{display:block;width:100%;height:auto;border-radius:2cqw;background:linear-gradient(135deg,#AC8961,#062C5B)}
+.ms{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;padding:0 3cqw;margin-top:-2.6cqw}
+.ms i{height:6cqw;background:#fff;border-radius:1.4cqw;box-shadow:0 0 0 .3cqw #E8DFCE}
+.mt{font-weight:600;font-size:3cqw;padding:3cqw 3cqw 1.4cqw}
+.mc{display:flex;gap:2cqw;padding:0 3cqw}
+.mc i{flex:1;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 .3cqw #E8DFCE}
+.mmh{height:56%;background:var(--navy);color:#fff;padding:7cqw 8cqw}
+.mmh span{display:block;margin-bottom:10cqw;font-weight:600;font-size:6cqw;letter-spacing:.08em}
+.mmh p{font-weight:600;font-size:12cqw;line-height:1.1;margin-bottom:6cqw}
+.mmh u{display:block;width:40%;height:8cqw;background:var(--bronze);border-radius:9cqw}
+.mmc{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:5cqw 8cqw}
+.mmc i{aspect-ratio:1;background:#fff;border-radius:4cqw;box-shadow:0 0 0 .8cqw #E8DFCE}
+figure{margin:0}
+figcaption{padding-top:14px;font-weight:500}
+figcaption span{display:block;font-weight:400;color:var(--muted);font-size:15px;line-height:22px}
+.g1{margin-bottom:40px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:48px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+
+/* Information architecture */
+.root{display:inline-block;border:var(--bd) solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;padding:8px 22px;font:800 20px/1.2 var(--f-d);margin-bottom:24px}
+.ia{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ia section{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:20px 22px}
+.ia ul{margin:0;padding:0;list-style:none}
+.ia li{padding:5px 0;border-top:1px solid var(--silver)}
+.ia li:first-child{border-top:0}
+.ia li small{display:block;color:var(--muted);font-size:14px;line-height:20px}
+.note{margin-top:28px;max-width:70ch;color:var(--muted)}
+
+/* Flows */
+.flowset{display:grid;gap:36px}
+.flow{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.flow li{counter-increment:s;display:flex;align-items:center;gap:8px;border:var(--bd) solid var(--fg);border-radius:999px;padding:5px 14px 5px 6px;font-weight:500}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 13px/1 var(--f-b)}
+.flow li.alt{border-style:dashed}
+.flowset p{color:var(--muted);margin-top:10px;font-size:15px;line-height:22px}
+
+/* Typography */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--silver);vertical-align:baseline}
+th{font-weight:700;border-bottom:var(--bd) solid var(--fg)}
+.s{font-family:"Google Sans Flex","Space Grotesk",system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+td.spec{color:var(--muted);font-size:15px;white-space:nowrap}
+
+/* Color + shape */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.sw div{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:21px}
+.sw b{font-size:17px}
+.neu{display:grid;grid-template-columns:repeat(11,1fr);border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden}
+.neu div{padding:34px 6px 8px;font-size:12px;line-height:16px;text-align:center}
+.rad{display:flex;flex-wrap:wrap;gap:20px}
+.rad div{width:110px;text-align:center;font-size:15px;line-height:21px}
+.rad span{display:block;height:72px;border:var(--bd) solid var(--fg);background:var(--soft);margin-bottom:8px}
+
+footer{border-top:var(--bd) solid var(--fg);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+footer a{font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:.25em}
+
+@media (max-width:860px){.hg{grid-template-columns:1fr}.mock .ph{width:30%}.facts,.g4{grid-template-columns:repeat(2,1fr)}.g3,.ia,.two-col{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,1fr)}.neu{grid-template-columns:repeat(4,1fr)}.ph{max-width:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="mark" href="index.html">Sandeep N Vijay</a>
+ <nav aria-label="Main">
+  <a href="index.html#work">UI/UX Projects</a><a href="index.html#creative">Creative Works</a><a href="index.html#about">About</a>
+  <a class="btn s" href="index.html#contact">Contact</a>
+  <button class="tg" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <a class="back" href="index.html#work">Back to all projects</a>
+ <div class="hg">
+  <div>
+   <h1>Smith &amp; Craft</h1>
+   <p class="lede">A fine jewellery and diamonds store built around five generations of craftsmanship.</p>
+   <p><a class="btn s" href="https://shop-dev.smithandcraftdiamonds.com/" target="_blank" rel="noopener">Visit the live site</a></p>
+  </div>
+  <div class="mock">
+   <div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr">
+    <div class="m-site" aria-hidden="true">
+     <div class="mn"><span>SMITH &amp; CRAFT</span><i></i><i></i><i></i><i></i></div>
+     <div class="mh"><div><p>A Legacy of Five Generations, Crafted into Every Masterpiece.</p><u>Explore the collection</u></div><svg viewBox="0 0 120 90"><path d="M30 25h60l20 20-50 40L10 45z M10 45h100M30 25l30 60 30-60M45 25l15 20 15-20" fill="none" stroke="#F7F3EB" stroke-width="2" stroke-linejoin="round"/></svg></div>
+     <div class="ms"><i></i><i></i><i></i><i></i></div>
+     <p class="mt">Category.</p>
+     <div class="mc"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <img id="hd" src="images/smith-and-craft/home-desktop.jpg" alt="Smith &amp; Craft home page on desktop" onerror="this.hidden=true">
+   </div></div>
+   <div class="ph"><div class="scr">
+    <div class="m-site" aria-hidden="true"><div class="mmh"><span>SMITH &amp; CRAFT</span><p>A Legacy of Five Generations</p><u></u></div><div class="mmc"><i></i><i></i><i></i><i></i></div></div>
+    <img id="hm" src="images/smith-and-craft/home-mobile.jpg" alt="Smith &amp; Craft home page on mobile" onerror="this.hidden=true">
+   </div></div>
+  </div>
+ </div>
+ <dl class="facts">
+  <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+  <div><dt>Platform</dt><dd>Responsive website, desktop and mobile</dd></div>
+  <div><dt>Scope</dt><dd>Information architecture, user flows, UI design, design system</dd></div>
+  <div><dt>Tools</dt><dd>Figma</dd></div>
+ </dl>
+</div></section>
+
+<section class="sec"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>Overview</h2></div>
+ <div>
+  <p>Smith &amp; Craft sells fine jewellery and diamonds online. The brand’s story is five generations of craftsmanship, so the design had to carry that heritage into a modern store: browsing, buying, ordering a custom piece and tracking it afterwards.</p>
+  <p>I designed the full experience in Figma at desktop (1920 px) and mobile (390 px), from the home page through checkout, account management, custom jewellery requests and brand content. The sections below document the structure, flows and visual system behind it.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="mockups"><div class="wrap">
+ <div class="head"><h2>The design</h2><p>Key screens from the final designs.</p></div>
+ <figure class="g1"><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img data-same="hd" src="images/smith-and-craft/home-desktop.jpg" alt="Smith &amp; Craft home page on desktop: hero, categories, collection and heritage story" onerror="this.hidden=true"><b>images/home-desktop.jpg</b></div></div>
+  <figcaption>Home<span>Opens with the heritage story, then moves through categories, collections, process and trust signals.</span></figcaption></figure>
+ <div class="g3">
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/smith-and-craft/product-desktop.jpg" alt="Product details page on desktop" onerror="this.hidden=true"><b>images/product-desktop.jpg</b></div></div><figcaption>Product details<span>Gallery, specifications and purchase actions in one view.</span></figcaption></figure>
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/smith-and-craft/custom-desktop.jpg" alt="Custom jewellery page on desktop" onerror="this.hidden=true"><b>images/custom-desktop.jpg</b></div></div><figcaption>Custom jewellery<span>A step-by-step request form with a progress list.</span></figcaption></figure>
+  <figure><div class="dev"><div class="top"><i></i><i></i><i></i></div><div class="scr"><img src="images/smith-and-craft/checkout-desktop.jpg" alt="Checkout customer information step on desktop" onerror="this.hidden=true"><b>images/checkout-desktop.jpg</b></div></div><figcaption>Checkout<span>Five steps from Info to Payment, with the order summary beside the form.</span></figcaption></figure>
+ </div>
+ <div class="g4">
+  <figure><div class="ph"><div class="scr"><img data-same="hm" src="images/smith-and-craft/home-mobile.jpg" alt="Home page on mobile" onerror="this.hidden=true"><b>home-mobile.jpg</b></div></div><figcaption>Home</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><img src="images/smith-and-craft/product-mobile.jpg" alt="Product details on mobile" onerror="this.hidden=true"><b>product-mobile.jpg</b></div></div><figcaption>Product details</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><img src="images/smith-and-craft/custom-mobile.jpg" alt="Custom jewellery landing page on mobile" onerror="this.hidden=true"><b>custom-mobile.jpg</b></div></div><figcaption>Custom jewellery</figcaption></figure>
+  <figure><div class="ph"><div class="scr"><img src="images/smith-and-craft/checkout-mobile.jpg" alt="Checkout customer information on mobile" onerror="this.hidden=true"><b>checkout-mobile.jpg</b></div></div><figcaption>Checkout</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="ia"><div class="wrap">
+ <div class="head"><h2>Information architecture</h2><p>Every page in the store, grouped by what the visitor is trying to do.</p></div>
+ <div class="root">Home</div>
+ <div class="ia">
+  <section><h3>Shop</h3><ul><li>Category listing</li><li>Product listing</li><li>Product details</li></ul></section>
+  <section><h3>Buy</h3><ul><li>Wishlist</li><li>Cart</li><li>Checkout<small>Customer info, delivery address, delivery method, order review, payment, success or failure, confirmation</small></li></ul></section>
+  <section><h3>Custom jewellery</h3><ul><li>Landing page</li><li>Request form</li><li>Review request</li><li>Confirmation</li></ul></section>
+  <section><h3>Account</h3><ul><li>Login and verification</li><li>Profile<small>Overview, profile, payment, addresses, password, notifications, account</small></li><li>Order list and tracking<small>Standard and custom orders</small></li></ul></section>
+  <section><h3>Brand and content</h3><ul><li>About us</li><li>Blog</li><li>Gallery</li><li>News</li><li>Careers</li></ul></section>
+  <section><h3>Help</h3><ul><li>Support</li><li>Contact us</li><li>Terms and conditions</li><li>Privacy policy</li></ul></section>
+ </div>
+ <p class="note">The navbar is on every page and includes a category dropdown for jumping straight into the catalogue. Checkout drops to a focused layout with a five-step progress bar. The footer holds link columns, contact details and a newsletter signup.</p>
+ <p class="note" style="margin-top:12px">The home page runs top to bottom: hero, key figures, categories, heritage, collection, custom jewellery call to action, process, new arrivals, video-led products, the five-generation story, the brand promise, certificates, testimonials, blog and a closing call to action.</p>
+</div></section>
+
+<section class="sec" id="flows"><div class="wrap">
+ <div class="head"><h2>User flows</h2><p>The main journeys, mapped from the screens in the design file.</p></div>
+ <div class="flowset">
+  <div><h3>Browse and buy</h3><ol class="flow"><li>Home</li><li>Category</li><li>Product listing</li><li>Product details</li><li>Wishlist or cart</li><li>Customer info</li><li>Delivery address</li><li>Delivery method</li><li>Order review</li><li>Payment</li><li>Confirmation</li><li>Order tracking</li><li class="alt">Payment failed: retry</li></ol><p>Logged-in customers get a shortened version of the first checkout step.</p></div>
+  <div><h3>Custom jewellery request</h3><ol class="flow"><li>Home or custom jewellery page</li><li>Landing page</li><li>Request form</li><li>Review request</li><li>Confirmation</li><li>Custom order tracking</li></ol></div>
+  <div><h3>Account access</h3><ol class="flow"><li>Sign in</li><li>Verification</li><li>Profile overview</li><li>Settings</li><li>Order list</li><li>Order tracking</li></ol></div>
+  <div><h3>Brand discovery</h3><ol class="flow"><li>Home or about us</li><li>Heritage and process</li><li>Blog, gallery or news</li><li>Support or contact</li><li>Shop or custom request</li></ol></div>
+ </div>
+</div></section>
+
+<section class="sec" id="type"><div class="wrap">
+ <div class="head"><h2>Typography</h2><p>Google Sans Flex throughout. Hierarchy comes from size, weight and tight tracking on large sizes, not from a second typeface.</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Style</th><th>Sample</th><th>Size / line height</th><th>Weights</th></tr></thead>
+  <tbody>
+   <tr><td>Display</td><td class="s" style="font-size:clamp(32px,6vw,72px);line-height:1.1;letter-spacing:-.02em">Five generations</td><td class="spec">72 / 87–91, tracking 0 to -1</td><td class="spec">Regular, Medium</td></tr>
+   <tr><td>Heading 1</td><td class="s" style="font-size:clamp(28px,4.5vw,48px);line-height:1.2;font-weight:500">Five generations of craft</td><td class="spec">48 / 56–72, tracking -1</td><td class="spec">Regular, Medium, SemiBold</td></tr>
+   <tr><td>Heading 2</td><td class="s" style="font-size:clamp(24px,3.4vw,36px);line-height:1.2">Five generations of craft</td><td class="spec">36 / 44, tracking -0.5</td><td class="spec">Regular</td></tr>
+   <tr><td>Heading 3</td><td class="s" style="font-size:28px;line-height:36px">Five generations of craft</td><td class="spec">28 / 36</td><td class="spec">Regular</td></tr>
+   <tr><td>Heading 4</td><td class="s" style="font-size:24px;line-height:32px;font-weight:500">Five generations of craft</td><td class="spec">24 / 32</td><td class="spec">Regular, Medium</td></tr>
+   <tr><td>Heading 5</td><td class="s" style="font-size:20px;line-height:28px;font-weight:500">Five generations of craft</td><td class="spec">20 / 28</td><td class="spec">Regular, Medium</td></tr>
+   <tr><td>Heading 6</td><td class="s" style="font-size:18px;line-height:26px;font-weight:600">Five generations of craft</td><td class="spec">18 / 26</td><td class="spec">Medium, SemiBold</td></tr>
+   <tr><td>Body large</td><td class="s" style="font-size:18px;line-height:28px;font-weight:500">Every piece is made by hand.</td><td class="spec">18 / 28</td><td class="spec">Medium</td></tr>
+   <tr><td>Body</td><td class="s" style="font-size:16px;line-height:24px">Every piece is made by hand.</td><td class="spec">16 / 24</td><td class="spec">Regular, Medium, SemiBold</td></tr>
+   <tr><td>Body small</td><td class="s" style="font-size:14px;line-height:20px">Every piece is made by hand.</td><td class="spec">14 / 20</td><td class="spec">Regular, Medium</td></tr>
+   <tr><td>Caption</td><td class="s" style="font-size:12px;line-height:16px;letter-spacing:.5px;font-weight:500">Certified diamond</td><td class="spec">12 / 16, tracking 0.5</td><td class="spec">Regular, Medium</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="sec" id="color"><div class="wrap">
+ <div class="head"><h2>Color and shape</h2><p>Deep navy and warm cream alternate down the page, with bronze tying the two together.</p></div>
+ <div class="sw">
+  <div style="background:#011A44;color:#fff"><b>Primary</b>#011A44</div>
+  <div style="background:#062C5B;color:#fff"><b>Primary 700</b>#062C5B</div>
+  <div style="background:#000D22;color:#fff"><b>Primary 950</b>#000D22</div>
+  <div style="background:#AC8961;color:#000"><b>Secondary</b>#AC8961</div>
+  <div style="background:#FFEDB3;color:#000"><b>Secondary 100</b>#FFEDB3</div>
+  <div style="background:#FFBC00;color:#000"><b>Secondary 500</b>#FFBC00</div>
+  <div style="background:#F7F3EB;color:#000"><b>Surface fade</b>#F7F3EB</div>
+  <div style="background:#FFFFFF;color:#000"><b>White</b>#FFFFFF</div>
+ </div>
+ <h3>Neutrals</h3>
+ <div class="neu" style="margin-bottom:40px">
+  <div style="background:#F8F9FA;color:#000">50</div><div style="background:#F1F3F5;color:#000">100</div><div style="background:#DEE2E6;color:#000">300</div><div style="background:#CED4DA;color:#000">400</div><div style="background:#ADB5BD;color:#000">500</div><div style="background:#868E96;color:#000">600</div><div style="background:#495057;color:#fff">700</div><div style="background:#343A40;color:#fff">800</div><div style="background:#212529;color:#fff">900</div><div style="background:#000;color:#fff">Black</div><div style="background:#fff;color:#000">White</div>
+ </div>
+ <h3>Corner radius</h3>
+ <div class="rad">
+  <div><span style="border-radius:0"></span>None, 0</div><div><span style="border-radius:12px"></span>Medium, 12</div><div><span style="border-radius:16px"></span>Large, 16</div><div><span style="border-radius:20px"></span>Large+, 20</div><div><span style="border-radius:28px"></span>Extra large, 28</div><div><span style="border-radius:1000px"></span>Full, pill</div>
+ </div>
+</div></section>
+
+<section class="sec" id="screens"><div class="wrap">
+ <div class="head"><h2>Responsive and screen inventory</h2><p>Every major journey is designed at desktop (1920 px) and mobile (390 px).</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Section</th><th>Screens</th></tr></thead>
+  <tbody>
+   <tr><td>Home</td><td>Desktop, mobile and category dropdown</td></tr>
+   <tr><td>Storefront</td><td>Category listing, product listing and product details, desktop and mobile</td></tr>
+   <tr><td>Cart and wishlist</td><td>Desktop and mobile</td></tr>
+   <tr><td>Checkout</td><td>Nine desktop states, a modal card and mobile versions</td></tr>
+   <tr><td>Custom jewellery</td><td>Landing, form and review on desktop; landing, three form pages, review and confirmation on mobile</td></tr>
+   <tr><td>Order tracking</td><td>Standard tracking, custom tracking and order list, desktop and mobile</td></tr>
+   <tr><td>Profile and login</td><td>Seven desktop profile screens, eight mobile screens, sign in and verification</td></tr>
+   <tr><td>Content and help</td><td>About, blog, gallery with lightbox, news, support, contact, careers, terms and privacy</td></tr>
+  </tbody></table></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sandeep N Vijay</span><a href="index.html#work">Back to all projects</a></div></footer>
+
+<script>
+document.querySelectorAll("img[data-same]").forEach(function(i){var s=document.getElementById(i.getAttribute("data-same"));if(s){i.src=s.src;i.hidden=false}});
+document.getElementById("theme").addEventListener("click",function(){
+ var r=document.documentElement,next=r.getAttribute("data-theme")==="light"?"dark":"light";
+ r.setAttribute("data-theme",next);
+ try{localStorage.setItem("theme",next)}catch(e){}
+});
+
+/* Fire light cursor effect */
+(function(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(pointer:coarse)").matches)return;
+ var c=document.createElement("canvas"),x=c.getContext("2d"),P=[],run=false,lx=null,ly=null,dpr=Math.min(devicePixelRatio||1,2);
+ c.setAttribute("aria-hidden","true");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+ document.body.appendChild(c);
+ function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener("resize",size);
+ function star(px,py,r){x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
+ function spawn(px,py){
+  var cols=["#FF2A1F","#FF7A1A","#FFC247"];
+  P.push({x:px+(Math.random()-.5)*10,y:py+(Math.random()-.5)*6,vx:(Math.random()-.5)*.8,vy:-(Math.random()*1.4+.6),r:Math.random()*1.1+.7,rot:0,vr:0,life:1,col:cols[Math.floor(Math.random()*3)]});
+ }
+ addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;
+  if(lx!==null){var dx=e.clientX-lx,dy=e.clientY-ly,n=Math.min(Math.ceil(Math.hypot(dx,dy)/14),6);
+   for(var i=0;i<n;i++)spawn(lx+dx*i/n,ly+dy*i/n)}
+  lx=e.clientX;ly=e.clientY;
+  if(!run){run=true;requestAnimationFrame(tick)}
+ },{passive:true});
+ document.addEventListener("pointerleave",function(){lx=null});
+ function tick(){
+  x.clearRect(0,0,innerWidth,innerHeight);x.globalCompositeOperation="lighter";
+  if(lx!==null){var t=performance.now(),gr=64+Math.sin(t/90)*6+Math.random()*4,g=x.createRadialGradient(lx,ly,0,lx,ly,gr);g.addColorStop(0,"rgba(255,170,60,.28)");g.addColorStop(.5,"rgba(255,70,20,.10)");g.addColorStop(1,"rgba(255,42,31,0)");x.fillStyle=g;x.fillRect(lx-gr,ly-gr,gr*2,gr*2)}
+  for(var i=P.length-1;i>=0;i--){
+   var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx+=(Math.random()-.5)*.1;p.vy-=.01;p.life-=.03;
+   if(p.life<=0){P.splice(i,1);continue}
+   x.globalAlpha=p.life;x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=10;
+   star(p.x,p.y,p.r*p.life+.3,p.rot);
+  }
+  x.globalAlpha=1;x.shadowBlur=0;
+  if(P.length||lx!==null)requestAnimationFrame(tick);else run=false;
+ }
+})();
+</script>
+</body>
+</html>

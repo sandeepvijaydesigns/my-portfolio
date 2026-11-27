@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("theme")||"dark")}catch(e){}</script>
+<title>MBM Fresh Market – UI/UX case study – Sandeep N Vijay</title>
+<meta name="description" content="Case study: a dark-theme grocery ordering and same-day delivery app with a customer app and a store admin app, from user flows to the design system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink-950:#0B0B0B;--gray-900:#171717;--gray-600:#5A5A5A;--gray-400:#A8A8A8;--gray-300:#BEBEBE;--gray-100:#F1F1F1;--gray-50:#F4F4F4;--white:#FFFFFF;--red-500:#FF2A1F;
+ --bg:var(--white);--fg:var(--ink-950);--soft:var(--gray-100);--silver:var(--gray-300);--muted:var(--gray-600);--accent:var(--red-500);--on-accent:var(--ink-950);--focus:var(--accent);
+ --f-d:"Syne",system-ui,sans-serif;--f-b:"Space Grotesk",system-ui,sans-serif;--r:14px;--bd:2px;--sh:4px 4px 0 var(--fg);--t:150ms ease;
+ --s950:#020618;--s900:#0F172B;--s800:#1D293D;--s700:#314158;--s400:#90A1B9;--s50:#F8FAFC;--blue:#2B7FFF;--green:#00C950}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400)}}
+:root[data-theme="dark"]{--bg:var(--ink-950);--fg:var(--gray-50);--soft:var(--gray-900);--silver:var(--gray-600);--muted:var(--gray-400);color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/27px var(--f-b);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-d);font-weight:800;margin:0}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.muted{color:var(--muted)}
+.btn{display:inline-block;font:700 16px/24px var(--f-b);background:var(--fg);color:var(--bg);border:var(--bd) solid var(--fg);border-radius:999px;padding:12px 24px;cursor:pointer;transition:var(--t)}
+.btn:hover{background:var(--bg);color:var(--fg)}
+.btn.two{background:transparent;color:var(--fg)}.btn.two:hover{background:var(--fg);color:var(--bg)}
+.btn.s{padding:8px 18px;font-size:15px}
+header{border-bottom:var(--bd) solid var(--fg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.mark{font:800 22px/1 var(--f-d);letter-spacing:-.5px}
+nav{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap;font-weight:500}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:.25em}
+.tg{background:none;border:var(--bd) solid var(--fg);color:var(--fg);border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:16px;transition:var(--t)}.tg:hover{background:var(--fg);color:var(--bg)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,88px) 0 clamp(32px,5vw,56px)}
+.hero .wrap{position:relative}
+.back{font-weight:700;text-decoration:underline;text-underline-offset:.25em;display:inline-block;margin-bottom:28px}
+h1{font-size:clamp(44px,11vw,150px);line-height:.9;letter-spacing:-.04em;margin-bottom:24px;overflow-wrap:break-word}
+.lede{font-size:clamp(20px,2.4vw,26px);line-height:1.4;max-width:34ch;font-weight:500;margin-bottom:28px;background:var(--bg);display:inline-block;padding:4px 12px 4px 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 32px;border-top:var(--bd) solid var(--fg);padding-top:20px;margin-top:36px}
+.facts dt{font-size:14px;color:var(--muted);margin-bottom:2px}.facts dd{margin:0;font-weight:500}
+
+/* Sections */
+.sec{padding:clamp(40px,6vw,72px) 0;border-top:var(--bd) solid var(--fg)}
+.head{margin-bottom:28px;max-width:60ch}
+.head h2{font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-1px;margin-bottom:12px}
+.head p{color:var(--muted)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1.4fr;gap:24px 48px}
+.two-col p+p{margin-top:16px}
+
+/* Mockup frames: each screen shows exported art from images/, or a drawn placeholder until the file exists */
+.scr{position:relative;overflow:hidden;background:var(--s950)}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--s900)}
+.dev{border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden;background:var(--bg);box-shadow:var(--sh)}
+.ph{border:var(--bd) solid var(--fg);border-radius:30px;padding:8px;background:var(--bg);box-shadow:var(--sh)}
+.ph .scr{aspect-ratio:394/852;border-radius:22px}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,88px)}
+.duo{display:flex;justify-content:center;align-items:flex-start;gap:6%;padding-bottom:6%}
+.duo .ph{width:42%;max-width:260px}.duo .ph+.ph{margin-top:12%}
+.m-app{position:absolute;inset:0;container-type:inline-size;font-family:"Inter",system-ui,sans-serif;color:var(--s50);background:var(--s950);padding:3cqw 4cqw;display:flex;flex-direction:column;gap:3.2cqw;font-size:3cqw;line-height:1.3}
+.m-app p,.m-app span,.m-app u,.m-app em,.m-app small{margin:0;text-decoration:none;font-style:normal}
+.m-app .sb{display:flex;justify-content:space-between;font-size:2.6cqw;color:var(--s400);padding:0 1cqw}
+.m-app .row{display:flex;align-items:center;gap:2.4cqw}
+.m-app .logo{width:11cqw;height:11cqw;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:600;font-size:3.2cqw}
+.m-app .pill{margin-left:auto;display:flex;align-items:center;gap:2cqw;background:var(--blue);border-radius:9cqw;padding:2cqw 3.4cqw;font-weight:600}
+.m-app .pill i{width:4.4cqw;height:4.4cqw;border-radius:50%;background:#fff;opacity:.85}
+.m-app .t{font-weight:600;font-size:3.6cqw}
+.m-app .mut{color:var(--s400)}
+.m-app .box{background:var(--s900);border-radius:4cqw;padding:3cqw 3.6cqw}
+.m-app .ban{border-radius:4cqw;padding:4.4cqw;background:linear-gradient(90deg,rgb(0,4,40),rgb(0,78,146))}
+.m-app .ban b{display:block;font-size:6.6cqw;line-height:1.2;letter-spacing:-.02em;font-weight:600}
+.m-app .ban u{display:inline-block;margin-top:2.4cqw;background:var(--blue);border-radius:3cqw;padding:1.6cqw 3.4cqw;font-weight:600}
+.m-app .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:2cqw;text-align:center;font-size:2.4cqw}
+.m-app .cats i{display:block;aspect-ratio:1;border-radius:4cqw;background:var(--s900);margin-bottom:1cqw}
+.m-app .items{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.m-app .items div{background:var(--s900);border-radius:4cqw;padding:2cqw;font-size:2.4cqw}
+.m-app .items i{display:block;aspect-ratio:1;border-radius:3cqw;background:var(--s50);margin-bottom:1.6cqw}
+.m-app .items b{display:block;font-weight:600}
+.m-app .items span{color:var(--green);font-weight:600}
+.m-app .dash{border:.5cqw dashed var(--s700);border-radius:3cqw;padding:2.6cqw 3.4cqw;display:flex;justify-content:space-between;font-weight:600}
+.m-app .dash u{color:var(--blue)}
+.m-app .it{display:flex;gap:3cqw;align-items:center}
+.m-app .it i{width:14cqw;height:14cqw;border-radius:3cqw;background:var(--s50);flex:none}
+.m-app .it div{flex:1}.m-app .it b{display:block;font-weight:600}
+.m-app .stp{display:flex;align-items:center;gap:1.6cqw;background:var(--s800);border-radius:3cqw;padding:1.2cqw 2.4cqw;font-weight:600}
+.m-app .bill div{display:flex;justify-content:space-between;padding:1.2cqw 0;color:var(--s400)}
+.m-app .bill div:last-child{color:var(--s50);font-weight:600;border-top:.4cqw solid var(--s800);margin-top:1cqw;padding-top:2.2cqw}
+.m-app .slide{margin-top:auto;background:var(--blue);border-radius:9cqw;padding:3.4cqw 5cqw;font-weight:600;text-align:center}
+.m-app .trk{display:flex;flex-direction:column}
+.m-app .trk div{display:flex;gap:3.4cqw;align-items:flex-start;position:relative;padding-bottom:6cqw}
+.m-app .trk div::before{content:"";position:absolute;left:2.4cqw;top:5.6cqw;bottom:.4cqw;width:.6cqw;background:var(--s700)}
+.m-app .trk div:last-child::before{display:none}
+.m-app .trk div.on::before{background:var(--blue)}
+.m-app .trk i{width:5.6cqw;height:5.6cqw;border-radius:50%;border:.7cqw solid var(--s700);flex:none;background:var(--s950)}
+.m-app .trk .on i{background:var(--blue);border-color:var(--blue)}
+.m-app .trk b{display:block;font-weight:600;font-size:3.6cqw}
+.m-app .two{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.m-app .two u{display:block;text-align:center;border-radius:3cqw;padding:3cqw;font-weight:600;background:var(--s800)}
+.m-app .two u+u{background:transparent;border:.5cqw solid var(--s700);color:var(--s400)}
+.m-app .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.m-app .kpi div{background:var(--s900);border-radius:3.4cqw;padding:2.8cqw 2.4cqw;font-size:2.4cqw;color:var(--s400)}
+.m-app .kpi b{display:block;font-size:5cqw;color:var(--s50);margin-bottom:.6cqw}
+.m-app .chips{display:flex;flex-wrap:wrap;gap:1.8cqw}
+.m-app .chips u{border-radius:9cqw;padding:1.4cqw 3cqw;font-weight:600;font-size:2.6cqw;color:#04122b}
+.m-app .alerts{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.m-app .alerts u{border-radius:3.4cqw;padding:3.4cqw 2cqw;font-size:2.4cqw;font-weight:600;text-align:center;color:#fff}
+.m-app .seg{display:flex;background:var(--s900);border-radius:9cqw;padding:1cqw;font-size:2.6cqw;font-weight:600;text-align:center}
+.m-app .seg u{flex:1;padding:1.8cqw 0;border-radius:9cqw;color:var(--s400)}.m-app .seg u.on{background:var(--s800);color:var(--blue)}
+.m-app .bars{display:flex;align-items:flex-end;gap:2.4cqw;height:34cqw;background:var(--s900);border-radius:4cqw;padding:4cqw}
+.m-app .bars i{flex:1;background:var(--blue);border-radius:1.4cqw 1.4cqw 0 0}
+.m-app .part{display:flex;align-items:center;gap:3cqw}
+.m-app .part i{width:11cqw;height:11cqw;border-radius:50%;background:var(--s800);flex:none}
+.m-app .btn2{margin-top:auto;background:var(--blue);border-radius:3.4cqw;padding:3.4cqw;font-weight:600;text-align:center;font-size:3.4cqw}
+.m-app .nav{display:flex;justify-content:space-around;background:var(--s900);border-radius:9cqw;padding:2.4cqw;font-size:2.6cqw;font-weight:600;margin-top:auto}
+.m-app .nav span.on{background:var(--s800);color:var(--blue);border-radius:9cqw;padding:1.4cqw 4cqw}
+figure{margin:0}
+figcaption{padding-top:14px;font-weight:500}
+figcaption span{display:block;font-weight:400;color:var(--muted);font-size:15px;line-height:22px}
+.g1{margin-bottom:40px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:48px;align-items:start}.g3 .ph{max-width:300px;margin:0 auto}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+
+/* Information architecture */
+.root{display:inline-block;border:var(--bd) solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;padding:8px 22px;font:800 20px/1.2 var(--f-d);margin-bottom:24px}
+.ia{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ia section{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:20px 22px}
+.ia ul{margin:0;padding:0;list-style:none}
+.ia li{padding:5px 0;border-top:1px solid var(--silver)}
+.ia li:first-child{border-top:0}
+.ia li small{display:block;color:var(--muted);font-size:14px;line-height:20px}
+.note{margin-top:28px;max-width:70ch;color:var(--muted)}
+
+/* Flows */
+.flowset{display:grid;gap:36px}
+.flow{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0}
+.flow li{counter-increment:s;display:flex;align-items:center;gap:8px;border:var(--bd) solid var(--fg);border-radius:999px;padding:5px 14px 5px 6px;font-weight:500}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font:700 13px/1 var(--f-b)}
+.flow li.alt{border-style:dashed}
+.flowset p{color:var(--muted);margin-top:10px;font-size:15px;line-height:22px}
+
+/* Typography */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--silver);vertical-align:baseline}
+th{font-weight:700;border-bottom:var(--bd) solid var(--fg)}
+.s{font-family:"Inter","Space Grotesk",system-ui,sans-serif;letter-spacing:0;overflow-wrap:anywhere}
+td.spec{color:var(--muted);font-size:15px;white-space:nowrap}
+
+/* Color + shape */
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.sw div{border:var(--bd) solid var(--fg);border-radius:var(--r);padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:21px}
+.sw b{font-size:17px}
+.neu{display:grid;grid-template-columns:repeat(11,1fr);border:var(--bd) solid var(--fg);border-radius:var(--r);overflow:hidden}
+.neu div{padding:34px 6px 8px;font-size:12px;line-height:16px;text-align:center}
+.rad{display:flex;flex-wrap:wrap;gap:20px}
+.rad div{width:110px;text-align:center;font-size:15px;line-height:21px}
+.rad span{display:block;height:72px;border:var(--bd) solid var(--fg);background:var(--soft);margin-bottom:8px}
+
+footer{border-top:var(--bd) solid var(--fg);padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap}
+footer a{font-weight:700;color:var(--fg);text-decoration:underline;text-underline-offset:.25em}
+
+@media (max-width:860px){.hg{grid-template-columns:1fr}.mock .ph{width:30%}.facts,.g4{grid-template-columns:repeat(2,1fr)}.g3,.ia,.two-col{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,1fr)}.neu{grid-template-columns:repeat(4,1fr)}.ph{max-width:260px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.g5 .ph{padding:5px;border-radius:22px}.g5 .ph .scr{border-radius:17px}@media (max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)}}@media (max-width:860px){.g5{grid-template-columns:repeat(2,1fr)}}
+.sw div.lt{color:#000}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="mark" href="index.html">Sandeep N Vijay</a>
+ <nav aria-label="Main">
+  <a href="index.html#work">UI/UX Projects</a><a href="index.html#creative">Creative Works</a><a href="index.html#about">About</a>
+  <a class="btn s" href="index.html#contact">Contact</a>
+  <button class="tg" id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <a class="back" href="index.html#work">Back to all projects</a>
+ <div class="hg">
+  <div>
+   <h1>MBM Fresh Market</h1>
+   <p class="lede">A grocery ordering and same-day delivery app for a local store in Kakkanad, Kochi.</p>
+  </div>
+  <div class="duo"><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="row"><span class="logo">MBM</span><span class="pill"><i></i>Cart</span></div>
+<div class="mut">Delivering to:</div>
+<div class="box mut">Search for 'groceries'</div>
+<div class="ban"><b>₹100 OFF</b><span>on your first order · MBM100</span><br><u>Order now</u></div>
+<p class="t">Shop by Category</p>
+<div class="cats"><div><i></i>Grocery</div><div><i></i>Snacks</div><div><i></i>Beverages</div><div><i></i>Dairy</div><div><i></i>Household</div></div>
+<p class="t">Best Selling Products</p>
+<div class="items"><div><i></i><b>Item</b><span>₹ —</span></div><div><i></i><b>Item</b><span>₹ —</span></div><div><i></i><b>Item</b><span>₹ —</span></div></div>
+<div class="nav"><span class="on">Home</span><span>Categories</span><span>Reorder</span></div></div><img src="images/mbm/01-mbm-fresh-market-customer-home-screen.jpg" alt="MBM Fresh Market customer home screen" onerror="this.hidden=true"></div></div><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="row"><span class="logo">A</span><span class="mut">Store Open</span><span class="pill">Manage Store</span></div>
+<div class="kpi"><div><b>—</b>Total Orders</div><div><b>—</b>Total Sales</div><div><b>—</b>Delivered</div></div>
+<p class="t">Order Status Overview</p>
+<div class="chips"><u style="background:#FBBF24">Pending</u><u style="background:#51A2FF">Packing</u><u style="background:#C27AFF">Ready</u><u style="background:#2DD4BF">Shipping</u><u style="background:#05DF72">Delivered</u></div>
+<p class="t">Needs Attention</p>
+<div class="alerts"><u style="background:#E60076">Large orders</u><u style="background:#F54A00">Delayed</u><u style="background:#E7000B">Stock Out</u></div>
+<div class="nav"><span class="on">Home</span><span>Orders</span><span>Products</span><span>Reports</span></div></div><img src="images/mbm/02-mbm-fresh-market-admin-dashboard.jpg" alt="MBM Fresh Market admin dashboard" onerror="this.hidden=true"></div></div></div>
+ </div>
+ <dl class="facts">
+  <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+  <div><dt>Platform</dt><dd>Mobile app, customer and store admin</dd></div>
+  <div><dt>Scope</dt><dd>User flows, UI design, design system</dd></div>
+  <div><dt>Tools</dt><dd>Figma</dd></div>
+ </dl>
+</div></section>
+
+<section class="sec"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>Overview</h2></div>
+ <div>
+  <p>MBM Fresh Market is a local grocery store. The app lets customers browse, search, filter, order, pay and track groceries, and gives the store its own admin app to manage orders, packing, delivery partners, inventory, customers, payments and reports.</p>
+  <p>I designed both experiences in Figma on a 394 px mobile frame, in a single dark theme. The tagline on the login screen sets the tone: “A Legacy of Trust. A Future of Speed.” The sections below document the screens, flows and visual system.</p>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>Rules built into the design</h2></div>
+ <div>
+  <p>Ordering runs from 6:00 AM to 9:00 PM, and orders placed after 9:00 PM are delivered early the next morning. Delivery is limited to selected serviceable locations. Sign-in is by mobile number with an OTP, sent by call or SMS.</p>
+  <p>A first-order coupon, MBM100, takes ₹100 off. The cart also supports other offers (FRESH50, WELCOME20 and SUPER100), with expiry and eligibility shown on each coupon, such as “New users only”.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="mockups"><div class="wrap">
+ <div class="head"><h2>Customer app</h2><p>Key screens from the final designs.</p></div>
+ <div class="g4" style="margin-bottom:48px">
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="row"><span class="logo">MBM</span><span class="pill"><i></i>Cart</span></div>
+<div class="mut">Delivering to:</div>
+<div class="box mut">Search for 'groceries'</div>
+<div class="ban"><b>₹100 OFF</b><span>on your first order · MBM100</span><br><u>Order now</u></div>
+<p class="t">Shop by Category</p>
+<div class="cats"><div><i></i>Grocery</div><div><i></i>Snacks</div><div><i></i>Beverages</div><div><i></i>Dairy</div><div><i></i>Household</div></div>
+<p class="t">Best Selling Products</p>
+<div class="items"><div><i></i><b>Item</b><span>₹ —</span></div><div><i></i><b>Item</b><span>₹ —</span></div><div><i></i><b>Item</b><span>₹ —</span></div></div>
+<div class="nav"><span class="on">Home</span><span>Categories</span><span>Reorder</span></div></div><img src="images/mbm/01-mbm-fresh-market-customer-home-screen.jpg" alt="Home screen with delivery address, search, first-order offer banner, categories and best sellers" onerror="this.hidden=true"></div></div><figcaption>Home<span>Delivery address, search, the MBM100 first-order offer, categories and best sellers, with a cart pill in the header.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t">Categories</p></div><img src="images/mbm/03-categories-screen-grouped-into-five-sections.jpg" alt="Categories screen grouped into five sections with search" onerror="this.hidden=true"></div></div><figcaption>Categories<span>Five groups of three tiles, with search and a voice input.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t">Product detail</p></div><img src="images/mbm/04-product-detail-with-image-variants-price.jpg" alt="Product detail with image, variants, price and nutritional information" onerror="this.hidden=true"></div></div><figcaption>Product detail<span>Variant selector, price block with savings, details and similar products.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t" style="font-size:5cqw">Cart</p>
+<div class="box"><span class="mut">Delivery address</span></div>
+<div class="dash"><span>Apply Coupon</span><u>View Offers</u></div>
+<div class="it"><i></i><div><b>Item name</b><span class="mut">Weight</span></div><span class="stp">− 1 +</span></div>
+<div class="it"><i></i><div><b>Item name</b><span class="mut">Weight</span></div><span class="stp">− 2 +</span></div>
+<div class="box bill"><div><span>Item Total</span><span>₹ —</span></div><div><span>Delivery Partner Fee</span><span>₹ —</span></div><div><span>GST and Charges</span><span>₹ —</span></div><div><span>To Pay</span><span>₹ —</span></div></div>
+<div class="slide">Slide to pay</div></div><img src="images/mbm/05-cart-with-delivery-address-items-coupon.jpg" alt="Cart with delivery address, items, coupon, bill details and slide to pay" onerror="this.hidden=true"></div></div><figcaption>Cart<span>Address, items, coupon, delivery instructions, bill and slide to pay.</span></figcaption></figure>
+ </div>
+ <div class="head"><h2>Store admin app</h2><p>The same visual system, tuned for running the store: orders, stock, customer credit and reports.</p></div>
+ <div class="g5" style="margin-bottom:0">
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="row"><span class="logo">A</span><span class="mut">Store Open</span><span class="pill">Manage Store</span></div>
+<div class="kpi"><div><b>—</b>Total Orders</div><div><b>—</b>Total Sales</div><div><b>—</b>Delivered</div></div>
+<p class="t">Order Status Overview</p>
+<div class="chips"><u style="background:#FBBF24">Pending</u><u style="background:#51A2FF">Packing</u><u style="background:#C27AFF">Ready</u><u style="background:#2DD4BF">Shipping</u><u style="background:#05DF72">Delivered</u></div>
+<p class="t">Needs Attention</p>
+<div class="alerts"><u style="background:#E60076">Large orders</u><u style="background:#F54A00">Delayed</u><u style="background:#E7000B">Stock Out</u></div>
+<div class="nav"><span class="on">Home</span><span>Orders</span><span>Products</span><span>Reports</span></div></div><img src="images/mbm/02-mbm-fresh-market-admin-dashboard.jpg" alt="Admin dashboard with store status, key figures, new orders and alerts" onerror="this.hidden=true"></div></div><figcaption>Dashboard<span>Store status, key figures, new orders, order status overview and alerts.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t" style="font-size:5cqw">Order detail</p>
+<div class="row"><span class="chips"><u style="background:#51A2FF">Packing</u></span><span class="mut">Order status</span></div>
+<div class="box part"><i></i><div><b>Delivery partner</b><br><span class="mut">Assigned</span></div></div>
+<div class="it"><i></i><div><b>Item name</b><span class="mut">Qty</span></div></div>
+<div class="it"><i></i><div><b>Item name</b><span class="mut">Qty</span></div></div>
+<div class="btn2">Mark as Packed</div></div><img src="images/mbm/06-admin-order-detail-with-customer-details.jpg" alt="Admin order detail with customer details, order summary and start ride button" onerror="this.hidden=true"></div></div><figcaption>Order detail<span>Customer details with call and WhatsApp, the order summary and one main action.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t">Inventory</p></div><img src="images/mbm/07-inventory-with-products-and-categories-tabs.jpg" alt="Inventory with products and categories tabs, search, stock summary and product list" onerror="this.hidden=true"></div></div><figcaption>Inventory<span>Search and filters, a stock summary, and a status colour on every product.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t">MBM Credits</p></div><img src="images/mbm/08-mbm-credits-with-total-credit-issued.jpg" alt="MBM Credits with total credit issued and a list of credit accounts" onerror="this.hidden=true"></div></div><figcaption>Credits<span>Total credit issued, with Credit Given and Not Given tabs and an editable limit per customer.</span></figcaption></figure>
+  <figure><div class="ph"><div class="scr"><div class="m-app" aria-hidden="true"><div class="sb"><span>9:41</span><span>●●●</span></div><p class="t">Reports</p></div><img src="images/mbm/09-reports-with-a-daily-sales-chart.jpg" alt="Reports with a daily sales chart, summary figures and export" onerror="this.hidden=true"></div></div><figcaption>Reports<span>Sales, Order, Inventory and Customer reports as sections, with a daily, weekly or monthly chart and export.</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="principles"><div class="wrap">
+ <div class="head"><h2>Design principles</h2><p>The thinking behind the look, as it shows up across the file.</p></div>
+ <div class="ia">
+  <section><h3>Dark and focused</h3><p class="muted">A near-black navy background keeps product images and the blue accent in the foreground.</p></section>
+  <section><h3>One accent colour</h3><p class="muted">Blue marks every primary action, link and active state.</p></section>
+  <section><h3>Soft, rounded surfaces</h3><p class="muted">16 px cards and tiles, with pill-shaped navigation and cart.</p></section>
+  <section><h3>Compact density</h3><p class="muted">Small, consistent type sizes from 12 to 16 px so many products fit on a mobile screen.</p></section>
+  <section><h3>Green for savings and success</h3><p class="muted">Ratings, discount badges and positive status use green.</p></section>
+ </div>
+</div></section>
+
+<section class="sec" id="ia"><div class="wrap">
+ <div class="head"><h2>Information architecture</h2><p>Every screen in both apps, grouped by what the person is trying to do.</p></div>
+ <div class="root">Customer app</div>
+ <div class="ia" style="margin-bottom:40px">
+ <section><h3>Onboarding and login</h3><ul><li>Splash</li><li>Login</li><li>OTP</li></ul></section><section><h3>Home and discovery</h3><ul><li>Home</li><li>Order tracking tab</li><li>No network</li><li>Categories</li><li>List</li><li>Filter</li></ul></section><section><h3>Product</h3><ul><li>Product detail</li></ul></section><section><h3>Cart and checkout</h3><ul><li>Cart</li><li>Empty cart</li><li>Payment options</li><li>Add new card</li><li>Payment success</li><li>Coupons and offers</li></ul></section><section><h3>Orders</h3><ul><li>Tracking: Confirmed, Packed, Out for delivery, Delivered</li><li>Order summary</li><li>Reorder</li><li>Empty reorder</li></ul></section><section><h3>Account and information</h3><ul><li>Favourites and empty states</li><li>Profile and edit profile</li><li>Settings and addresses</li><li>Payment methods and credits</li><li>Terms, Privacy, About</li></ul></section>
+ </div>
+ <div class="root">Admin app</div>
+ <div class="ia">
+ <section><h3>Dashboard and orders</h3><ul><li>Dashboard</li><li>Orders list</li><li>Order detail: Confirmed, Packing, Packed, Out for delivery, Delivered</li></ul></section><section><h3>Inventory</h3><ul><li>Inventory list and filter</li><li>Product detail</li><li>Add product</li><li>Add and edit categories</li></ul></section><section><h3>Reports</h3><ul><li>Sales</li><li>Orders</li><li>Inventory</li><li>Customers</li></ul></section><section><h3>People</h3><ul><li>Customers list</li><li>Delivery partners list</li><li>Add and edit delivery partner</li></ul></section><section><h3>Payments</h3><ul><li>Payment management</li></ul></section><section><h3>Account</h3><ul><li>Profile</li><li>Edit profile</li><li>Settings</li></ul></section>
+ </div>
+ <p class="note">The customer app uses a floating pill navigation with three tabs: Home, Categories and Reorder. The admin app uses bottom tabs for Home, Orders, Products and Reports.</p>
+</div></section>
+
+<section class="sec" id="flows"><div class="wrap">
+ <div class="head"><h2>User flows</h2><p>The main journeys, mapped from the screens in the design file.</p></div>
+ <div class="flowset">
+  <div><h3>Customer: sign in</h3><ol class="flow"><li>Splash</li><li>Login with mobile number</li><li>OTP, or resend by call or SMS</li><li>Home</li></ol></div>
+  <div><h3>Customer: order groceries</h3><ol class="flow"><li>Home</li><li>Categories or list</li><li>Filter</li><li>Product detail</li><li>Cart</li><li>Slide to pay</li><li>Payment success</li><li>Track order</li></ol><p>The cart holds the address, coupon, bill details, delivery instructions and payment method in one screen.</p></div>
+  <div><h3>Customer: track an order</h3><ol class="flow"><li>Home banner</li><li>Confirmed</li><li>Packed</li><li>Out for delivery</li><li>Delivered</li><li>Rate your order</li></ol><p>Before delivery the screen offers Need Help and Cancel Order. After delivery it offers a rating.</p></div>
+  <div><h3>Customer: reorder</h3><ol class="flow"><li>Reorder tab</li><li>Pick a past order or item</li><li>Cart</li></ol><p>An empty state is designed for new users.</p></div>
+  <div><h3>Admin: fulfil an order</h3><ol class="flow"><li>Dashboard</li><li>Order detail</li><li>Assign delivery partner</li><li>Start packing</li><li>Mark as packed</li><li>Mark as out for delivery</li><li>Mark as delivered</li><li>Delivered summary</li></ol><p>Each stage reuses the same order detail layout and changes the status label and the primary button.</p></div>
+  <div><h3>Admin: manage inventory</h3><ol class="flow"><li>Products tab</li><li>Search or filter</li><li>Open product</li><li>Edit or update stock</li><li>Add product</li><li>Add or edit category</li></ol></div>
+ </div>
+</div></section>
+
+<section class="sec" id="type"><div class="wrap">
+ <div class="head"><h2>Typography</h2><p>Inter throughout, in a small set of sizes between 8 and 24 px. Hierarchy comes from size and weight.</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Style</th><th>Sample</th><th>Size / line height</th><th>Weight</th></tr></thead>
+  <tbody>
+   <tr><td>Heading</td><td class="s" style="font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em">₹100 OFF</td><td class="spec">24 / 1.2, tracking -2%</td><td class="spec">Semibold</td></tr>
+   <tr><td>Body strong</td><td class="s" style="font-size:16px;line-height:1.4;font-weight:600">MBM100</td><td class="spec">16 / 1.4</td><td class="spec">Semibold</td></tr>
+   <tr><td>Body medium</td><td class="s" style="font-size:14px;line-height:1.4;font-weight:600">Prices, addresses, links</td><td class="spec">14 / 1.4</td><td class="spec">Semibold, Regular</td></tr>
+   <tr><td>Small</td><td class="s" style="font-size:12px;line-height:1.4;font-weight:600">Product names, nav labels</td><td class="spec">12 / 1.4</td><td class="spec">Semibold, Regular</td></tr>
+   <tr><td>Caption</td><td class="s" style="font-size:10px;line-height:1.4">3 Items</td><td class="spec">10 / 1.4</td><td class="spec">Regular</td></tr>
+   <tr><td>Badge</td><td class="s" style="font-size:8px;line-height:1">26% OFF</td><td class="spec">8 / 1</td><td class="spec">Regular</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="sec" id="color"><div class="wrap">
+ <div class="head"><h2>Color and shape</h2><p>Slate surfaces in layers, one blue for action and green for savings.</p></div>
+ <div class="sw">
+  <div style="background:#020618;color:#fff"><b>Background</b>slate/950 #020618</div>
+  <div style="background:#0F172B;color:#fff"><b>Surface</b>slate/900 #0F172B</div>
+  <div style="background:#1D293D;color:#fff"><b>Border, active tab</b>slate/800 #1D293D</div>
+  <div style="background:#314158;color:#fff"><b>Dashed border</b>slate/700 #314158</div>
+  <div style="background:#90A1B9;color:#000"><b>Secondary text</b>slate/400 #90A1B9</div>
+  <div style="background:#F8FAFC;color:#000"><b>Light tile</b>slate/50 #F8FAFC</div>
+  <div style="background:#2B7FFF;color:#000"><b>Primary</b>blue/500 #2B7FFF</div>
+  <div style="background:#BEDBFF;color:#000"><b>Text on blue</b>blue/200 #BEDBFF</div>
+  <div style="background:#00C950;color:#000"><b>Success, ratings</b>green/500 #00C950</div>
+  <div style="background:#032E15;color:#fff"><b>Discount badge</b>green/950 #032E15</div>
+  <div style="background:linear-gradient(90deg,rgb(0,4,40),rgb(0,78,146));color:#fff"><b>Banner</b>rgb(0,4,40) to rgb(0,78,146)</div>
+  <div style="background:#99A1AF;color:#000"><b>Placeholder</b>gray/400 #99A1AF</div>
+ </div>
+ <h3>Admin status colours</h3>
+ <div class="chips" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px">
+  <span class="btn s two" style="border-color:#FBBF24">Pending</span><span class="btn s two" style="border-color:#51A2FF">Packing</span><span class="btn s two" style="border-color:#C27AFF">Ready</span><span class="btn s two" style="border-color:#2DD4BF">Shipping</span><span class="btn s two" style="border-color:#05DF72">Delivered</span>
+ </div>
+ <h3>Corner radius</h3>
+ <div class="rad">
+  <div><span style="border-radius:8px"></span>8, add to cart, thumbnails</div><div><span style="border-radius:12px"></span>12, buttons, coupon box</div><div><span style="border-radius:16px"></span>16, cards, search, tiles</div><div><span style="border-radius:1000px"></span>Pill, cart, navigation, chips</div>
+ </div>
+ <p class="note">Page margins are 16 px, which leaves 362 px of content on a 394 px frame. Gaps are 16 px between blocks, 12 px between items in a row and 8 px inside compact groups. Two soft shadow tokens cover cards, and the promo banner uses a stronger one.</p>
+</div></section>
+
+<section class="sec" id="components"><div class="wrap">
+ <div class="head"><h2>Components</h2><p>The most reused building blocks in the file, with how many times each is used.</p></div>
+ <div class="tw"><table>
+  <thead><tr><th>Component</th><th>Uses</th><th>Notes</th></tr></thead>
+  <tbody>
+   <tr><td>Item Card</td><td>73</td><td>Image tile, rating, name, weight chip, discount chip, price with struck-through MRP and a blue + button</td></tr>
+   <tr><td>Button</td><td>68</td><td>Primary blue with 12 px radius, plus variants</td></tr>
+   <tr><td>Top bar</td><td>62</td><td>Screen header with back action and title</td></tr>
+   <tr><td>Payment</td><td>30</td><td>Payment method row</td></tr>
+   <tr><td>Card</td><td>22</td><td>General surface container</td></tr>
+   <tr><td>Category, Chip</td><td>18 each</td><td>68 px category tile with icon and label; filter and status chips</td></tr>
+   <tr><td>Nav bar – admin</td><td>13</td><td>Bottom tabs: Home, Orders, Products, Reports</td></tr>
+   <tr><td>Input Field</td><td>12</td><td>Dark field with label and placeholder</td></tr>
+   <tr><td>Search bar</td><td>8</td><td>362 × 64, 16 px radius, search icon and mic</td></tr>
+   <tr><td>New order card</td><td>8</td><td>Admin order summary with a New tag and time</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="sec" id="states"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>States designed</h2></div>
+ <div>
+  <p>Beyond the happy path, the file covers a no-network home, an empty cart, empty reorder, empty favourites and no search results. Order tracking is designed at all four stages, and the admin order detail at every fulfilment stage.</p>
+  <p>Inventory shows In Stock, Low Stock and Out of Stock labels. Delivery partners show Active and Inactive, with edit, disable and delete actions. Coupons show expiry and eligibility, such as “Expires in 2 days · Valid once per user”.</p>
+ </div>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap two-col">
+ <div class="head" style="margin:0"><h2>What I would improve next</h2></div>
+ <div>
+  <p>Some labels are very small, such as the 8 px badges and the 10 px item count, so I would raise them to at least 10 to 12 px. The add-to-cart button is 32 px square, below the usual 44 px touch target.</p>
+  <p>Secondary text and placeholders on the dark surface need a contrast check against WCAG AA. The design is dark only, so a light theme, or a clear decision to stay dark, is the next product call.</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Sandeep N Vijay</span><a href="index.html#work">Back to all projects</a></div></footer>
+
+<script>
+document.getElementById("theme").addEventListener("click",function(){
+ var r=document.documentElement,next=r.getAttribute("data-theme")==="light"?"dark":"light";
+ r.setAttribute("data-theme",next);
+ try{localStorage.setItem("theme",next)}catch(e){}
+});
+
+/* Fire light cursor effect */
+(function(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches||matchMedia("(pointer:coarse)").matches)return;
+ var c=document.createElement("canvas"),x=c.getContext("2d"),P=[],run=false,lx=null,ly=null,dpr=Math.min(devicePixelRatio||1,2);
+ c.setAttribute("aria-hidden","true");
+ c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+ document.body.appendChild(c);
+ function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+ size();addEventListener("resize",size);
+ function star(px,py,r){x.beginPath();x.arc(px,py,r,0,6.283);x.fill()}
+ function spawn(px,py){
+  var cols=["#FF2A1F","#FF7A1A","#FFC247"];
+  P.push({x:px+(Math.random()-.5)*10,y:py+(Math.random()-.5)*6,vx:(Math.random()-.5)*.8,vy:-(Math.random()*1.4+.6),r:Math.random()*1.1+.7,rot:0,vr:0,life:1,col:cols[Math.floor(Math.random()*3)]});
+ }
+ addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch")return;
+  if(lx!==null){var dx=e.clientX-lx,dy=e.clientY-ly,n=Math.min(Math.ceil(Math.hypot(dx,dy)/14),6);
+   for(var i=0;i<n;i++)spawn(lx+dx*i/n,ly+dy*i/n)}
+  lx=e.clientX;ly=e.clientY;
+  if(!run){run=true;requestAnimationFrame(tick)}
+ },{passive:true});
+ document.addEventListener("pointerleave",function(){lx=null});
+ function tick(){
+  x.clearRect(0,0,innerWidth,innerHeight);x.globalCompositeOperation="lighter";
+  if(lx!==null){var t=performance.now(),gr=64+Math.sin(t/90)*6+Math.random()*4,g=x.createRadialGradient(lx,ly,0,lx,ly,gr);g.addColorStop(0,"rgba(255,170,60,.28)");g.addColorStop(.5,"rgba(255,70,20,.10)");g.addColorStop(1,"rgba(255,42,31,0)");x.fillStyle=g;x.fillRect(lx-gr,ly-gr,gr*2,gr*2)}
+  for(var i=P.length-1;i>=0;i--){
+   var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx+=(Math.random()-.5)*.1;p.vy-=.01;p.life-=.03;
+   if(p.life<=0){P.splice(i,1);continue}
+   x.globalAlpha=p.life;x.fillStyle=p.col;x.shadowColor=p.col;x.shadowBlur=10;
+   star(p.x,p.y,p.r*p.life+.3,p.rot);
+  }
+  x.globalAlpha=1;x.shadowBlur=0;
+  if(P.length||lx!==null)requestAnimationFrame(tick);else run=false;
+ }
+})();
+</script>
+</body>
+</html>
